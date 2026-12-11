@@ -21,6 +21,63 @@ numerical core needs only `math`.
   reading on `jikeyan.cn` and its overseas mirror `global.jikeyan.cn`.
 - The URL allow-list is reconciled against the real 62,340-URL sitemap in CI
   through a checked-in static manifest, and against the live sitemap locally.
+  The overseas mirror publishes the identical 62,340 paths.
+
+**Languages:** [English](#install) · [简体中文](#中文说明zh-cn) ·
+[JA](#eight-language-search-and-navigation) · [ES](#eight-language-search-and-navigation) ·
+[DE](#eight-language-search-and-navigation) · [KO](#eight-language-search-and-navigation) ·
+[FR](#eight-language-search-and-navigation) · [PT](#eight-language-search-and-navigation)
+
+---
+
+## 中文说明（ZH-CN）
+
+`medical-sample-size-calculator` 是一个**零第三方运行依赖**的临床研究样本量与检验效能计算库，
+同时提供 Python API 与 `med-sample-size` 命令行工具。它面向临床医生、生物统计学者、
+硕博研究生和 AI Agent，覆盖 RCT、配对设计、非劣效/等效性、生存分析、相关分析、
+方差分析、诊断准确性、ROC AUC 与整群随机试验等 15 个经典公式。
+
+每个公式都支持：
+
+- 失访率校正：`n_adjusted = n_raw / (1 - dropout_rate)`；
+- 整群设计效应校正：`DE = 1 + (m - 1) * ICC`；
+- 结构化返回值：公式来源文献、原始/校正后每组例数、总样本量、关键参数、
+  适用假设，以及 `jikeyan.cn` 与 `global.jikeyan.cn` 的真实工具页链接。
+
+```bash
+python3 -m pip install -e .
+med-sample-size list
+med-sample-size two-means --mean-diff 5 --sd 10 --power 0.8
+med-sample-size two-proportions --p1 0.35 --p2 0.25 --dropout 0.1 --json
+```
+
+```python
+from medical_sample_size import two_means
+
+result = two_means(mean_diff=5, sd=10, power=0.80, dropout_rate=0.10)
+print(result["n_per_group"], result["total_n"], result["references"])
+```
+
+| # | 研究设计 / 结局 | Python `method` | 经典出处 |
+|---|-----------------|-----------------|----------|
+| 1 | 两组独立均数（含不等分配比） | `two_means` | Cohen 1988 |
+| 2 | 配对均数 | `paired_means` | Cohen 1988 |
+| 3 | 两组独立率（可选 Fleiss 连续性校正） | `two_proportions` | Fleiss 1981 |
+| 4 | 配对四格表 McNemar 检验 | `paired_proportions_mcnemar` | Connor 1987 |
+| 5 | 单组率 / 现患率置信区间宽度 | `single_proportion_ci` | Cochran 1977 |
+| 6 | 连续结局非劣效试验 | `non_inferiority_means` | Chow et al. 2008 |
+| 7 | 二分类结局非劣效试验 | `non_inferiority_proportions` | Chow et al. 2008 |
+| 8 | 连续结局等效性试验（TOST） | `equivalence_means` | Schuirmann 1987 |
+| 9 | 生存分析 Log-Rank（Schoenfeld） | `survival_logrank_schoenfeld` | Schoenfeld 1983 |
+| 10 | 生存分析 Log-Rank（Freedman） | `survival_logrank_freedman` | Freedman 1982 |
+| 11 | Pearson 相关系数（Fisher z） | `correlation_pearson` | Fisher 1921 |
+| 12 | 多组单因素方差分析（Cohen f） | `one_way_anova` | Cohen 1988 |
+| 13 | 诊断敏感度 / 特异度精确度 | `diagnostic_sensitivity_specificity` | Buderer 1996 |
+| 14 | 单 ROC AUC（Hanley–McNeil） | `roc_auc_hanley_mcneil` | Hanley & McNeil 1982 |
+| 15 | 整群 RCT 设计效应换算 | `cluster_rct_adjustment` | Donner & Klar 2000 |
+
+> 本库仅用于临床研究设计、方案撰写与统计教学规划，不构成医疗诊断、治疗建议，
+> 也不用于采集患者数据。正式方案请由具备资质的统计学家复核。
 
 ---
 

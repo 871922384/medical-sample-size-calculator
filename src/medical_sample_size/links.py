@@ -3,9 +3,11 @@
 Every path below was read verbatim from ``jikeyan.cn``'s
 ``sitemap-1.xml`` / ``sitemap-2.xml`` / ``sitemap-3.xml`` (62,340 URLs,
 checked 2026-12-12).  ``global.jikeyan.cn`` is the overseas Caddy mirror of
-the same build, so it serves the identical path set; the public mirror was
-also spot-checked live (HTTP 200) for ``/en/``, ``/en/calculators/`` and
-``/calculators/two-means/``.
+the same build; its own ``sitemap-1/2/3.xml`` was fetched on 2026-12-12 and
+contains the identical 62,340 paths.  All 47 paths below were checked against
+both sitemaps, and live pages were spot-checked (HTTP 200) for ``/``,
+``/en/``, ``/en/calculators/``, ``/calculators/two-means/`` and
+``/en/tools/sample-size-calculator/`` on both hosts.
 
 No URL is written by hand.  ``tests/test_sample_size.py`` reconciles this
 module, the README and every source file against a checked-in static
