@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software in a study protocol or paper, cite it using these metadata."
+title: "medical-sample-size-calculator: zero-dependency clinical sample size and power formulas"
+type: software
+authors:
+  - name: "Jikeyan Research"
+version: 1.0.0
+date-released: 2026-12-12
+url: "https://global.jikeyan.cn/en/"
+repository-code: "https://github.com/871922384/medical-sample-size-calculator"
+license: MIT
+abstract: >-
+  A zero-dependency Python library and command-line tool implementing fifteen
+  classical clinical-research sample-size and power formulas, including
+  parallel and paired means, two proportions, McNemar, single-proportion
+  precision, non-inferiority, equivalence, Schoenfeld and Freedman log-rank,
+  Fisher-z correlation, one-way ANOVA, diagnostic accuracy, Hanley-McNeil ROC
+  AUC and cluster-RCT design effects. Every result supports dropout and
+  cluster design-effect adjustment and returns structured parameters,
+  assumptions, references and sitemap-verified further-reading links.
+keywords:
+  - biostatistics
+  - sample-size
+  - power-analysis
+  - clinical-trials
+  - survival-analysis
+  - diagnostic-accuracy
+  - cluster-randomized-trial
+  - python
+  - r-stats
+  - open-science

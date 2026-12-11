@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-sample-size-calculator"
+version = "1.0.0"
+description = "Zero-dependency Python library and CLI for 15 clinical research sample size and power formulas"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jikeyan Research" }]
+keywords = [
+  "biostatistics",
+  "sample-size",
+  "power-analysis",
+  "clinical-trials",
+  "epidemiology",
+  "survival-analysis",
+  "diagnostic-accuracy",
+  "cluster-randomized-trial",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Healthcare Industry",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.urls]
+Homepage = "https://global.jikeyan.cn/en/"
+Documentation = "https://jikeyan.cn/guides/sample-size-estimation-primer/"
+Source = "https://github.com/871922384/medical-sample-size-calculator"
+"Sample size tools" = "https://jikeyan.cn/calculators/"
+
+[project.scripts]
+med-sample-size = "medical_sample_size.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+medical_sample_size = ["py.typed"]

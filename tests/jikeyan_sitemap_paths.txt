@@ -1,0 +1,58 @@
+# Static allow-list of jikeyan.cn paths used by this repository.
+#
+# Generated 2026-12-12 from the real Astro build:
+#   astro_junshian/site-icon18/dist/jikeyan/sitemap-{1,2,3}.xml
+# (62,340 URLs).  global.jikeyan.cn is a Caddy mirror serving the identical
+# path set, so the same allow-list applies to both hosts.
+#
+# CI has no access to the Astro build directory, so it reconciles every URL in
+# the repository against this file.  When the local build is present,
+# tests/test_sample_size.py additionally checks this list against the live
+# sitemap XML.  Never add a path here unless it exists in the sitemap.
+/
+/calculators/
+/calculators/non-inferiority/
+/calculators/paired-means/
+/calculators/roc-auc/
+/calculators/single-proportion/
+/calculators/survival-logrank/
+/calculators/two-means/
+/calculators/two-proportions/
+/de/calculators/
+/de/guides/clinical-study-sample-size-guide/
+/de/tools/sample-size-calculator/
+/en/
+/en/calculators/
+/en/guides/clinical-study-sample-size-guide/
+/en/tools/sample-size-calculator/
+/es/calculators/
+/es/guides/clinical-study-sample-size-guide/
+/es/tools/sample-size-calculator/
+/fr/calculators/
+/fr/guides/clinical-study-sample-size-guide/
+/fr/tools/sample-size-calculator/
+/glossary/cluster-rct/
+/glossary/effect-size-cohens-d/
+/glossary/intraclass-correlation/
+/glossary/power-analysis/
+/glossary/roc-auc/
+/glossary/sample-size-dropout/
+/glossary/sensitivity-specificity/
+/guides/sample-size-estimation-primer/
+/ja/calculators/
+/ja/guides/clinical-study-sample-size-guide/
+/ja/tools/sample-size-calculator/
+/ko/calculators/
+/ko/guides/clinical-study-sample-size-guide/
+/ko/tools/sample-size-calculator/
+/pt/calculators/
+/pt/guides/clinical-study-sample-size-guide/
+/pt/tools/sample-size-calculator/
+/stats/mcnemar-test/
+/stats/one-way-anova/
+/stats/pearson-correlation/
+/stats/roc-auc-interpretation/
+/stats/sample-size-superiority-noninferiority/
+/stats/stard-diagnostic-accuracy/
+/tools/
+/tools/sample-size-estimator/
